@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULDOR - Main Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --panel: rgba(10, 10, 15, 0.72);
+      --panel-strong: rgba(12, 12, 18, 0.88);
+      --panel-border: rgba(201, 168, 76, 0.2);
+      --gold: #c9a84c;
+      --gold-deep: #8a651e;
+      --gold-light: #f1dc8b;
+      --blue: #64b9ff;
+      --text: #f1efe7;
+      --muted: #a6a1a0;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      font-family: "Roboto", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(201, 168, 76, 0.12), transparent 35%),
+        linear-gradient(rgba(10, 10, 15, 0.34), rgba(10, 10, 15, 0.68)),
+        url("images/fond_site.png") center center / cover fixed no-repeat;
+      overflow: hidden;
+    }
+
+    .page {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.15)),
+        radial-gradient(circle at 50% 32%, rgba(100, 185, 255, 0.07), transparent 30%);
+      mix-blend-mode: screen;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto minmax(240px, 1fr);
+      align-items: center;
+      gap: 20px;
+      padding: 14px 24px;
+      background: rgba(6, 6, 10, 0.74);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+    }
+
+    .profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(201, 168, 76, 0.92), rgba(100, 185, 255, 0.35));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 0 22px rgba(201, 168, 76, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #121218;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .level-badge strong {
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.16em;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .level-badge span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.4vw, 24px);
+      flex-wrap: wrap;
+      font-family: "Cinzel", serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: rgba(241, 239, 231, 0.82);
+      text-decoration: none;
+      position: relative;
+      padding: 4px 2px;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--gold-light);
+      text-shadow: 0 0 14px rgba(100, 185, 255, 0.4);
+      outline: none;
+    }
+
+    .resources {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .resource {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.08);
+    }
+
+    .resource .icon {
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--blue);
+      filter: drop-shadow(0 0 8px rgba(100, 185, 255, 0.35));
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) minmax(280px, 1fr) minmax(260px, 340px);
+      gap: 28px;
+      padding: 86px 24px 74px;
+      position: absolute;
+      inset: 0;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .left-column,
+    .center-column,
+    .right-column {
+      min-width: 0;
+    }
+
+    .quests {
+      align-self: start;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .quests h2 {
+      margin: 0 0 8px;
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.18em;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      margin-bottom: 18px;
+      color: rgba(241, 239, 231, 0.74);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+    }
+
+    .quest-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .quest {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .quest-head {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quest-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(201, 168, 76, 0.18), rgba(255, 255, 255, 0.04));
+      color: var(--gold-light);
+      box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.18);
+    }
+
+    .quest label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .quest .progress-text {
+      color: rgba(241, 239, 231, 0.7);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-bar span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), #8ee0ff 52%, var(--gold) 100%);
+      box-shadow: 0 0 18px rgba(100, 185, 255, 0.25);
+    }
+
+    .center-column {
+      display: grid;
+      place-items: center;
+      min-height: 100%;
+    }
+
+    .hero-stage {
+      position: relative;
+      width: min(100%, 620px);
+      height: min(78vh, 760px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 12% 8%;
+      border-radius: 28px;
+      background: radial-gradient(circle at center, rgba(100, 185, 255, 0.16), transparent 60%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      bottom: 7%;
+      width: 58%;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+
+    #hero-character {
+      width: min(100%, 560px);
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-hint {
+      position: absolute;
+      inset: auto 0 10px;
+      text-align: center;
+      color: rgba(241, 239, 231, 0.42);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      z-index: 2;
+    }
+
+    .right-column {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      min-height: 100%;
+    }
+
+    .leaderboard-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 12px;
+    }
+
+    .leaderboard-btn {
+      width: min(100%, 320px);
+      min-height: 84px;
+      border: 0;
+      border-radius: 18px;
+      cursor: pointer;
+      color: #271801;
+      background: linear-gradient(180deg, #f2df9a 0%, #d9b95c 35%, #b98a2f 68%, #8d651b 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 14px 32px rgba(0, 0, 0, 0.46),
+        0 0 0 1px rgba(255, 220, 120, 0.22);
+      font-family: "Cinzel", serif;
+      font-size: clamp(1rem, 2vw, 1.42rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .leaderboard-btn:hover,
+    .leaderboard-btn:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 18px 38px rgba(0, 0, 0, 0.54),
+        0 0 26px rgba(100, 185, 255, 0.18),
+        0 0 0 1px rgba(255, 220, 120, 0.32);
+      outline: none;
+    }
+
+    .bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 22px;
+      background: rgba(6, 6, 10, 0.8);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 20;
+    }
+
+    .bottom-left,
+    .bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut,
+    .status,
+    .logo,
+    .syndicate {
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(241, 239, 231, 0.78);
+    }
+
+    .logo {
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+    }
+
+    .version {
+      color: rgba(241, 239, 231, 0.48);
+      margin-left: 8px;
+      font-size: 0.78rem;
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4eff82;
+      box-shadow: 0 0 12px rgba(78, 255, 130, 0.8);
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    @media (max-width: 1120px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .profile,
+      .resources {
+        justify-content: center;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+        padding-top: 92px;
+      }
+
+      .left-column,
+      .right-column {
+        display: flex;
+        justify-content: center;
+      }
+
+      .quests,
+      .leaderboard-wrap {
+        width: min(100%, 560px);
+      }
+
+      .right-column {
+        align-items: stretch;
+      }
+
+      .leaderboard-wrap {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar,
+      .main,
+      .bottom-bar {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .nav-links {
+        gap: 10px 14px;
+        font-size: 0.82rem;
+      }
+
+      .resources {
+        gap: 10px;
+      }
+
+      .resource {
+        padding: 7px 10px;
+        font-size: 0.84rem;
+      }
+
+      .quests {
+        padding: 16px;
+      }
+
+      .hero-stage {
+        height: min(58vh, 520px);
+      }
+
+      .main {
+        padding-top: 88px;
+        padding-bottom: 68px;
+      }
+
+      .bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .bottom-right {
+        justify-content: flex-start;
+      }
+
+      .leaderboard-btn {
+        min-height: 74px;
+      }
+    }
+  </style>
+</head>
+
+
+
+
+
+
+
+
+
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="profile" aria-label="Player profile">
+        <div class="avatar">
+          <img alt="Player avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23f1dc8b'/%3E%3Cstop offset='1' stop-color='%2364b9ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='96' height='96' rx='48' fill='%23121218'/%3E%3Ccircle cx='48' cy='40' r='18' fill='url(%23g)' opacity='.88'/%3E%3Cpath d='M20 82c6-14 18-22 28-22s22 8 28 22' fill='url(%23g)' opacity='.8'/%3E%3C/svg%3E" />
+        </div>
+        <div class="level-badge">
+          <strong>Level 47</strong>
+          <span>Shadow Warden</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#">PLAY</a>
+        <a href="#">ARMORY</a>
+        <a href="#">FORGE</a>
+        <a href="#">TOURNAMENTS</a>
+        <a href="#">QUEST</a>
+      </nav>
+
+      <div class="resources" aria-label="Resources">
+        <div class="resource"><span class="icon">◈</span><span>18,420</span></div>
+        <div class="resource"><span class="icon">⬡</span><span>7,895</span></div>
+        <div class="resource"><span class="icon">✦</span><span>312</span></div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left-column">
+        <div class="quests">
+          <h2>DAILY QUESTS</h2>
+          <div class="countdown">Resets in 05:24:18</div>
+
+          <div class="quest-list">
+            <article class="quest">
+              <div class="quest-head">
+                <div class="quest-icon">⚔</div>
+                <label>Win arena battles</label>
+                <div class="progress-text">3 / 5</div>
+              </div>
+              <div class="progress-bar" aria-hidden="true"><span style="width: 60%"></span></div>
+            </article>
+
+            <article class="quest">
+              <div class="quest-head">
+                <div class="quest-icon">🛡</div>
+                <label>Upgrade armor pieces</label>
+                <div class="progress-text">8 / 10</div>
+              </div>
+              <div class="progress-bar" aria-hidden="true"><span style="width: 80%"></span></div>
+            </article>
+
+            <article class="quest">
+              <div class="quest-head">
+                <div class="quest-icon">✦</div>
+                <label>Collect essence shards</label>
+                <div class="progress-text">120 / 200</div>
+              </div>
+              <div class="progress-bar" aria-hidden="true"><span style="width: 60%"></span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="center-column" aria-label="Character showcase">
+        <div class="hero-stage">
+          <img id="hero-character" alt="Hero character placeholder" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 900'%3E%3Crect width='800' height='900' fill='none'/%3E%3C/svg%3E" />
+          <div class="hero-hint">Character illustration placeholder</div>
+        </div>
+      </section>
+
+      <section class="right-column" aria-label="Primary action">
+        <div class="leaderboard-wrap">
+          <button class="leaderboard-btn" type="button" id="openLeaderboard">Leaderboard</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bottom-left">
+        <div class="shortcut">[Q] QUIT</div>
+        <div class="shortcut">[ESC] SETTINGS</div>
+        <div class="logo">ULDOR <span class="version">v1.0.0</span></div>
+      </div>
+
+      <div class="bottom-right">
+        <div class="syndicate">Syndicate</div>
+        <div class="status">ONLINE 5 <span class="online-dot" aria-hidden="true"></span></div>
+      </div>
+    </footer>
+  </div>
+
+
+
+
+
+
+
+
+
+  <!--AJOUTE-->
+<!-- MODAL -->
+<div class="lb-overlay" id="lbOverlay">
+  <div class="lb-modal">
+    <div class="lb-header">
+      <div>
+        <div class="lb-title">Leaderboard</div>
+        <div class="lb-subtitle">Victoires — départage au temps</div>
+      </div>
+      <button class="lb-close" id="closeLeaderboard">✕</button>
+    </div>
+    <div class="lb-body">
+      <div class="lb-loading" id="lbLoading"><div class="lb-spinner"></div> Chargement...</div>
+      <div class="lb-error" id="lbError" style="display:none"></div>
+      <table class="lb-table" id="lbTable" style="display:none">
+        <thead><tr><th>#</th><th>Joueur</th><th style="text-align:center">Victoires</th><th style="text-align:right">Temps</th></tr></thead>
+        <tbody id="lbRows"></tbody>
+      </table>
+      <div id="lbEmpty" style="display:none;text-align:center;padding:40px;color:#a6a1a0">Aucun score</div>
+      <div style="display:flex;justify-content:center;padding-top:20px;border-top:1px solid rgba(255,255,255,0.05);margin-top:8px">
+        <button class="lb-refresh-btn" id="lbRefresh">↻ Actualiser</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.lb-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,5,10,0.82);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity 0.3s}
+.lb-overlay.open{opacity:1;pointer-events:all}
+.lb-modal{position:relative;width:min(92vw,680px);max-height:80vh;background:linear-gradient(160deg,rgba(14,13,20,0.97),rgba(10,10,15,0.99));border:1px solid rgba(201,168,76,0.28);border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,0.7);display:flex;flex-direction:column;overflow:hidden;transform:translateY(24px) scale(0.97);transition:transform 0.35s cubic-bezier(0.22,1,0.36,1)}
+.lb-overlay.open .lb-modal{transform:translateY(0) scale(1)}
+.lb-modal::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,#8a651e,#c9a84c,#f1dc8b,#c9a84c,#8a651e,transparent)}
+.lb-header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px 16px;border-bottom:1px solid rgba(201,168,76,0.12)}
+.lb-title{font-family:"Cinzel",serif;font-size:1.5rem;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#f1dc8b}
+.lb-subtitle{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:#a6a1a0;margin-top:4px}
+.lb-close{width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,168,76,0.2);background:rgba(255,255,255,0.04);color:#a6a1a0;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:0.2s}
+.lb-close:hover{background:rgba(201,168,76,0.12);color:#f1dc8b}
+.lb-body{overflow-y:auto;padding:0 28px 28px;flex:1}
+.lb-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:48px 0;color:#a6a1a0;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase}
+.lb-spinner{width:20px;height:20px;border:2px solid rgba(201,168,76,0.2);border-top-color:#c9a84c;border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lb-error{text-align:center;padding:48px 0;color:#ff6b6b;font-size:0.88rem}
+.lb-table{width:100%;border-collapse:collapse;margin-top:20px}
+.lb-table thead tr{border-bottom:1px solid rgba(201,168,76,0.15)}
+.lb-table th{padding:10px 12px;font-family:"Cinzel",serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(201,168,76,0.6);text-align:left}
+.lb-table tbody tr{border-bottom:1px solid rgba(255,255,255,0.04);transition:background 0.15s}
+.lb-table tbody tr:hover{background:rgba(201,168,76,0.04)}
+.lb-table td{padding:16px 12px;font-size:0.95rem}
+.lb-rank{width:48px;font-family:"Cinzel",serif;font-weight:700;font-size:1rem}
+.lb-rank.gold{color:#f59e0b;text-shadow:0 0 12px rgba(245,158,11,0.5)}
+.lb-rank.silver{color:#94a3b8}
+.lb-rank.bronze{color:#cd7c3a}
+.lb-victories{text-align:center;font-family:"Cinzel",serif;font-weight:700;color:#4ade80}
+.lb-time{text-align:right;color:#a6a1a0;font-size:0.85rem}
+.lb-refresh-btn{padding:9px 24px;border-radius:999px;border:1px solid rgba(201,168,76,0.25);background:rgba(201,168,76,0.07);color:#f1dc8b;font-family:"Cinzel",serif;font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;transition:0.2s}
+.lb-refresh-btn:hover{background:rgba(201,168,76,0.14)}
+</style>
+
+<script>
+const SUPABASE_URL = "https://wpaektomwjqzyzfwxvdz.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndwYWVrdG9td2pxenl6Znd4dmR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkyNjg2OTYsImV4cCI6MjA5NDg0NDY5Nn0.2V2P4jkgPIYCNDvFEw0VBpxqMNGNLFEXep8mwOZvz88";
+
+const overlay = document.getElementById("lbOverlay");
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = (s % 60).toFixed(1).padStart(4, "0");
+  return m > 0 ? `${m}m ${sec}s` : `${sec}s`;
+}
+
+async function loadLeaderboard() {
+  document.getElementById("lbLoading").style.display = "flex";
+  document.getElementById("lbError").style.display   = "none";
+  document.getElementById("lbTable").style.display   = "none";
+  document.getElementById("lbEmpty").style.display   = "none";
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/scores?select=player_name,victories,total_time&order=victories.desc,total_time.asc&limit=10`,
+      { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
+    );
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    document.getElementById("lbLoading").style.display = "none";
+    if (!data.length) { document.getElementById("lbEmpty").style.display = "block"; return; }
+    const medals = ["gold","silver","bronze"];
+    document.getElementById("lbRows").innerHTML = data.map((row, i) => `
+      <tr>
+        <td class="lb-rank ${medals[i]||''}">${i+1}</td>
+        <td>${row.player_name}</td>
+        <td class="lb-victories">${row.victories}</td>
+        <td class="lb-time">${fmtTime(row.total_time)}</td>
+      </tr>`).join("");
+    document.getElementById("lbTable").style.display = "table";
+  } catch {
+    document.getElementById("lbLoading").style.display = "none";
+    document.getElementById("lbError").style.display = "block";
+    document.getElementById("lbError").textContent = "Impossible de charger le leaderboard.";
+  }
+}
+
+document.getElementById("openLeaderboard").addEventListener("click", () => { overlay.classList.add("open"); loadLeaderboard(); });
+document.getElementById("closeLeaderboard").addEventListener("click", () => overlay.classList.remove("open"));
+document.getElementById("lbRefresh").addEventListener("click", loadLeaderboard);
+overlay.addEventListener("click", e => { if (e.target === overlay) overlay.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") overlay.classList.remove("open"); });
+</script>
+
+
+
+
+</body>
+</html>
